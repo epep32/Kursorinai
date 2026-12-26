@@ -1,6 +1,6 @@
-//! KursorAI — agen desktop ringan untuk Windows dan Linux/ArusinOS
+//! KursorinAI — agen desktop ringan untuk Windows dan Linux/ArusinOS
 //! (Tauri v2 + Rust). Bagian dari ekosistem Arus:
-//! ArusinOS · Arus Browser · KursorAI.
+//! ArusinOS · Arusin Browser · KursorinAI.
 //!
 //! Alur loop (maks 20 langkah):
 //! 1. Screenshot monitor utama (xcap) -> JPEG base64.
@@ -14,7 +14,7 @@
 //!    type / press_enter / press_key (windows/escape/tab) /
 //!    open_arus / done. Membuka aplikasi diutamakan lewat pencarian /
 //!    start menu, bukan klik ikon. Membuka situs diutamakan lewat
-//!    `open_arus`: spawn binary Arus Browser dengan URL sebagai
+//!    `open_arus`: spawn binary Arusin Browser dengan URL sebagai
 //!    argumen (cari di env `ARUS_BIN`, lalu PATH, lalu lokasi install
 //!    umum di Windows); kalau Arus tidak ketemu, fallback membuka URL
 //!    di browser default (xdg-open / cmd start) dan log menyebut
@@ -200,7 +200,7 @@ struct AgentAction {
     text: Option<String>,
     #[serde(default)]
     key: Option<String>,
-    /// Khusus aksi `open_arus`: URL situs yang dibuka di Arus Browser.
+    /// Khusus aksi `open_arus`: URL situs yang dibuka di Arusin Browser.
     #[serde(default)]
     url: Option<String>,
     #[serde(default)]
@@ -231,7 +231,7 @@ impl AgentAction {
                 self.key.clone().unwrap_or_default()
             ),
             "open_arus" => format!(
-                "membuka {} di Arus Browser",
+                "membuka {} di Arusin Browser",
                 self.url.clone().unwrap_or_default()
             ),
             "done" => "selesai".to_string(),
@@ -295,7 +295,7 @@ fn is_executable_file(path: &std::path::Path) -> bool {
     }
 }
 
-/// Cari binary Arus Browser, urutan:
+/// Cari binary Arusin Browser, urutan:
 /// 1. env `ARUS_BIN` (path lengkap, kalau diset dan file-nya ada),
 /// 2. PATH: Linux `arus`/`Arus`/`arus-browser`,
 ///    Windows `Arus.exe`/`arus.exe`,
@@ -359,7 +359,7 @@ fn open_in_default_browser(url: &str) -> Result<(), String> {
     Ok(())
 }
 
-/// Aksi `open_arus`: spawn Arus Browser dengan URL sebagai argumen.
+/// Aksi `open_arus`: spawn Arusin Browser dengan URL sebagai argumen.
 /// Kalau Arus tidak ketemu, fallback ke browser default. Mengembalikan
 /// catatan jujur jalur mana yang dipakai, untuk ditampilkan di log.
 fn open_arus(raw_url: &str) -> Result<String, String> {
@@ -372,11 +372,11 @@ fn open_arus(raw_url: &str) -> Result<String, String> {
             .stderr(std::process::Stdio::null())
             .spawn()
             .map_err(|e| format!("gagal menjalankan Arus ({}): {e}", bin.display()))?;
-        return Ok(format!("dibuka di Arus Browser ({})", bin.display()));
+        return Ok(format!("dibuka di Arusin Browser ({})", bin.display()));
     }
     open_in_default_browser(&url)?;
     Ok(
-        "Arus Browser tidak ketemu (cek env ARUS_BIN / PATH), \
+        "Arusin Browser tidak ketemu (cek env ARUS_BIN / PATH), \
          URL dibuka di browser default"
             .to_string(),
     )
@@ -581,7 +581,7 @@ async fn ask_gemini(
     };
     let prompt = format!(
         "Kamu adalah agen yang mengendalikan komputer {os_name} lewat screenshot ini. \
-         Kamu bagian dari ekosistem Arus (ArusinOS, Arus Browser, KursorAI).\n\
+         Kamu bagian dari ekosistem Arus (ArusinOS, Arusin Browser, KursorinAI).\n\
          Perintah pengguna: \"{command}\"\n\
          Ini langkah {step} dari maksimal {MAX_STEPS}.\n\
          Riwayat aksi sebelumnya:\n{history_text}\n\n\
@@ -593,7 +593,7 @@ async fn ask_gemini(
          - open_arus: untuk MEMBUKA SITUS / halaman web, SELALU utamakan aksi ini \
          daripada mengklik ikon browser atau mengetik alamat manual. Isi url dengan \
          alamat lengkap http/https (mis. https://www.youtube.com). Situs akan dibuka \
-         di Arus Browser. Setelah itu periksa screenshot berikutnya; jangan mengulang \
+         di Arusin Browser. Setelah itu periksa screenshot berikutnya; jangan mengulang \
          open_arus dengan url yang sama kalau halamannya sudah terbuka.\n\
          - click / double_click / right_click: isi x dan y sebagai desimal 0.0 sampai 1.0 \
          (0,0 = pojok kiri atas layar, 1,1 = pojok kanan bawah), arahkan ke tengah elemen target.\n\
@@ -977,5 +977,5 @@ pub fn run() {
             close_window
         ])
         .run(tauri::generate_context!())
-        .expect("gagal menjalankan KursorAI");
+        .expect("gagal menjalankan KursorinAI");
 }

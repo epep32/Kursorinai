@@ -1,5 +1,5 @@
 {
-  "description": "KursorAI — agen desktop ringan Windows & Linux/ArusinOS: Gemini melihat layar, menggerakkan kursor, klik, mengetik, dan membuka situs di Arus Browser.",
+  "description": "KursorinAI — agen desktop ringan Windows & Linux/ArusinOS: Gemini melihat layar, menggerakkan kursor, klik, mengetik, dan membuka situs di Arusin Browser.",
   "devDependencies": {
     "@tauri-apps/cli": "^2"
   },

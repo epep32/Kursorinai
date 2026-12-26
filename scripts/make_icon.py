@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generate ikon default KursorAI (PNG + ICO) hanya dengan stdlib.
+"""Generate ikon default KursorinAI (PNG + ICO) hanya dengan stdlib.
 
 Palet sama dengan UI: latar #0F172A, panel #1E293B, aksen #38BDF8,
 putih #FFFFFF. Gambar: panah kursor aksen di atas kotak panel membulat.

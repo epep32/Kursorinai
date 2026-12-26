@@ -1,9 +1,9 @@
-# KursorAI
+# KursorinAI
 
 Agen desktop ringan mirip DeskDive/Skydive untuk **Windows dan
 Linux/ArusinOS**: floating bar always-on-top (Tauri v2 + Rust).
 Tulis perintah, Gemini melihat screenshot layar, lalu menggerakkan
-kursor, mengklik, mengetik, dan membuka situs di Arus Browser
+kursor, mengklik, mengetik, dan membuka situs di Arusin Browser
 untukmu — satu aksi per langkah, maksimal 20 langkah.
 
 Palet UI hanya 4 warna: `#0F172A` (latar), `#1E293B` (panel/input),
@@ -11,24 +11,24 @@ Palet UI hanya 4 warna: `#0F172A` (latar), `#1E293B` (panel/input),
 
 ## Ekosistem Arus
 
-KursorAI adalah bagian dari ekosistem Arus:
+KursorinAI adalah bagian dari ekosistem Arus:
 
 - **ArusinOS** — distro Linux-nya (basis Ubuntu + XFCE).
-- **Arus Browser** — browser-nya; KursorAI membuka situs lewat
-  Arus (lihat [Jembatan ke Arus Browser](#jembatan-ke-arus-browser)).
-- **KursorAI** — agen desktop ini: tangan + mata Gemini di layar.
+- **Arusin Browser** — browser-nya; KursorinAI membuka situs lewat
+  Arus (lihat [Jembatan ke Arusin Browser](#jembatan-ke-arus-browser)).
+- **KursorinAI** — agen desktop ini: tangan + mata Gemini di layar.
 
 Situs ekosistem: https://epep32.github.io/ArusinOS/
 
 ## Cara pakai
 
 1. Download dari halaman Releases sesuai OS:
-   - Windows: `KursorAI-Setup.exe` (installer, tanpa hak admin) atau
-     `KursorAI.exe` (portable).
-   - Linux/ArusinOS: `KursorAI-linux-amd64.deb` (pasang dengan
-     `sudo apt install ./KursorAI-linux-amd64.deb`) atau
-     `KursorAI-linux-x86_64.AppImage` (beri izin jalan:
-     `chmod +x KursorAI-linux-x86_64.AppImage`, lalu jalankan).
+   - Windows: `KursorinAI-Setup.exe` (installer, tanpa hak admin) atau
+     `KursorinAI.exe` (portable).
+   - Linux/ArusinOS: `KursorinAI-linux-amd64.deb` (pasang dengan
+     `sudo apt install ./KursorinAI-linux-amd64.deb`) atau
+     `KursorinAI-linux-x86_64.AppImage` (beri izin jalan:
+     `chmod +x KursorinAI-linux-x86_64.AppImage`, lalu jalankan).
 2. Isi **API Key Gemini** (dari Google AI Studio). Key disimpan lokal
    di `localStorage` aplikasi, tidak dikirim ke mana-mana selain
    header `x-goog-api-key` ke Google.
@@ -39,7 +39,7 @@ Situs ekosistem: https://epep32.github.io/ArusinOS/
 5. Klik **Jalankan** (atau Ctrl+Enter). Status tiap langkah tampil di
    bar bawah.
 6. Berhenti kapan saja: tombol **Stop** atau tombol **Esc** (saat
-   jendela KursorAI fokus).
+   jendela KursorinAI fokus).
 
 ### Abaikan keyboard/mouse pengguna
 
@@ -108,7 +108,7 @@ siap mengawasi.
   maks. 4 percobaan dengan jeda 2/5/10 detik. Tombol Stop tetap
   bisa menghentikan selama jeda tunggu.
 
-## Jembatan ke Arus Browser
+## Jembatan ke Arusin Browser
 
 Untuk membuka situs, Gemini memakai aksi khusus:
 
@@ -116,7 +116,7 @@ Untuk membuka situs, Gemini memakai aksi khusus:
 {"action": "open_arus", "url": "https://www.youtube.com", "reason": "membuka YouTube di Arus"}
 ```
 
-KursorAI menjalankan binary Arus Browser dengan URL sebagai
+KursorinAI menjalankan binary Arusin Browser dengan URL sebagai
 argumen — tanpa klik ikon browser, tanpa ketik alamat manual.
 Binary dicari berurutan:
 
@@ -134,7 +134,7 @@ menunggu persetujuan kalau toggle "Confirm before click" aktif,
 dan ikut rem anti-loop seperti aksi lain.
 
 Kalau Arus terpasang di lokasi tidak standar, arahkan sendiri,
-mis. di Linux: `ARUS_BIN=/opt/arus/arus ./KursorAI...AppImage`.
+mis. di Linux: `ARUS_BIN=/opt/arus/arus ./KursorinAI...AppImage`.
 
 ## Linux / ArusinOS
 
@@ -176,15 +176,15 @@ mis. di Linux: `ARUS_BIN=/opt/arus/arus ./KursorAI...AppImage`.
   scaling Windows 125%/150% umumnya tetap pas karena screenshot dan
   klik sama-sama di ruang piksel fisik, tapi aplikasi lama yang
   tidak DPI-aware bisa meleset beberapa piksel.
-- Esc hanya bekerja saat jendela KursorAI fokus (bukan global
-  hotkey). Kalau fokus sedang di aplikasi lain, klik bar KursorAI
+- Esc hanya bekerja saat jendela KursorinAI fokus (bukan global
+  hotkey). Kalau fokus sedang di aplikasi lain, klik bar KursorinAI
   dulu lalu tekan Esc, atau pakai tombol Stop. Loop juga berhenti
   sendiri setelah 20 langkah.
-- Jendela KursorAI ikut ter-screenshot (dia always-on-top), jadi
+- Jendela KursorinAI ikut ter-screenshot (dia always-on-top), jadi
   Gemini melihat bar-nya sendiri di layar. Geser bar ke pojok yang
   tidak menutupi target.
 - Aplikasi yang berjalan sebagai Administrator tidak bisa diklik
-  KursorAI biasa (isolasi hak Windows/UIPI).
+  KursorinAI biasa (isolasi hak Windows/UIPI).
 - **Linux:** sesi Wayland murni bisa membatasi screenshot dan
   injeksi klik/ketik; jalur yang didukung adalah sesi X11
   (ArusinOS/XFCE). Toggle abaikan-input tidak memblokir apa pun di
@@ -255,8 +255,8 @@ Repo ini menyertakan `.github/workflows/build.yml`: setiap push ke
 `main` (atau run manual dari tab **Actions**) GitHub akan
 mengompilasi aplikasi di `windows-latest` **dan** `ubuntu-24.04`,
 membuat ikon default, lalu satu job release menerbitkan Release
-berisi `KursorAI-Setup.exe` (installer Windows), `KursorAI.exe`
-(portable), `KursorAI-linux-amd64.deb`, dan
-`KursorAI-linux-x86_64.AppImage`, otomatis jadi release "latest".
+berisi `KursorinAI-Setup.exe` (installer Windows), `KursorinAI.exe`
+(portable), `KursorinAI-linux-amd64.deb`, dan
+`KursorinAI-linux-x86_64.AppImage`, otomatis jadi release "latest".
 
 Hasil build di-download dari halaman **Releases** repo GitHub-nya.

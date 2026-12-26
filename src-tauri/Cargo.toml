@@ -1,7 +1,7 @@
 [package]
 name = "kursorai"
 version = "0.1.0"
-description = "KursorAI — agen desktop ringan untuk Windows & Linux/ArusinOS: Gemini melihat layar, menggerakkan kursor, klik, mengetik, dan membuka situs di Arus Browser."
+description = "KursorinAI — agen desktop ringan untuk Windows & Linux/ArusinOS: Gemini melihat layar, menggerakkan kursor, klik, mengetik, dan membuka situs di Arusin Browser."
 authors = ["epep32"]
 edition = "2021"
 

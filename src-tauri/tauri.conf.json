@@ -15,7 +15,7 @@
         "minWidth": 480,
         "resizable": true,
         "shadow": true,
-        "title": "KursorAI",
+        "title": "KursorinAI",
         "width": 560
       }
     ],
@@ -31,7 +31,7 @@
       "icons/icon.png",
       "icons/icon.ico"
     ],
-    "longDescription": "KursorAI adalah floating bar ringan (Tauri v2 + Rust) untuk Windows dan Linux/ArusinOS, bagian dari ekosistem Arus. Tulis perintah, Gemini membaca screenshot layar, lalu menggerakkan kursor, mengklik, mengetik, dan membuka situs di Arus Browser. Ada toggle konfirmasi sebelum klik dan tombol Stop / Esc untuk berhenti seketika.",
+    "longDescription": "KursorinAI adalah floating bar ringan (Tauri v2 + Rust) untuk Windows dan Linux/ArusinOS, bagian dari ekosistem Arus. Tulis perintah, Gemini membaca screenshot layar, lalu menggerakkan kursor, mengklik, mengetik, dan membuka situs di Arusin Browser. Ada toggle konfirmasi sebelum klik dan tombol Stop / Esc untuk berhenti seketika.",
     "publisher": "epep32",
     "shortDescription": "Agen desktop: Gemini melihat layar lalu klik & mengetik untukmu.",
     "targets": [
@@ -65,6 +65,6 @@
     }
   },
   "identifier": "id.epep32.kursorai",
-  "productName": "KursorAI",
+  "productName": "KursorinAI",
   "version": "0.1.0"
 }

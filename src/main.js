@@ -1,4 +1,4 @@
-// KursorAI frontend — vanilla JS, tanpa framework.
+// KursorinAI frontend — vanilla JS, tanpa framework.
 // Command Rust: start_agent, stop_agent, confirm_action, open_link,
 // minimize_window, close_window.
 // Event Rust: "kursorai-status", "kursorai-confirm".
@@ -71,7 +71,7 @@ listen("kursorai-confirm", (e) => {
   const p = e.payload || {};
   if (p.action === "open_arus") {
     els.confirmText.textContent =
-      `Langkah ${p.step}: Gemini mau membuka ${p.url || ""} di Arus Browser. ${p.reason || ""} Setujui?`;
+      `Langkah ${p.step}: Gemini mau membuka ${p.url || ""} di Arusin Browser. ${p.reason || ""} Setujui?`;
     els.approve.textContent = "Setujui buka";
   } else {
     const where =
@@ -131,7 +131,7 @@ async function stop() {
 }
 els.stop.addEventListener("click", stop);
 
-// Esc menghentikan loop seketika (saat jendela KursorAI fokus).
+// Esc menghentikan loop seketika (saat jendela KursorinAI fokus).
 window.addEventListener("keydown", (e) => {
   if (e.key === "Escape") {
     e.preventDefault();
